@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Toledo, Ohio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(to bottom right, #ff9ecb, #ffc0cb);
+            color: #fff;
+        }
+
+        #cityDisplay {
+            font-size: 2rem;
+            margin: 20px 0;
+        }
+
+        #dateTime {
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: none;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: none;
+            background-color: #fff;
+            color: #ff69b4;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        button:hover {
+            background-color: #ffe6f0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Weather App</h1>
+
+    <!-- Feature #1: Current date and time -->
+    <div id="dateTime"></div>
+
+    <!-- Feature #2: Search bar -->
+    <form id="searchForm">
+        <input type="text" id="cityInput" placeholder="Enter city" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div id="cityDisplay">Toledo, Ohio</div>
+
+    <script>
+        // Feature #1: Display current date and time
+        function updateDateTime() {
+            const now = new Date();
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const day = days[now.getDay()];
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+
+            document.getElementById('dateTime').textContent = `${day} ${hours}:${minutes}`;
+        }
+
+        // Update every minute
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+
+        // Feature #2: Search engine
+        const form = document.getElementById('searchForm');
+        const cityDisplay = document.getElementById('cityDisplay');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent page reload
+            const city = document.getElementById('cityInput').value.trim();
+            if (city !== "") {
+                cityDisplay.textContent = city;
+                document.getElementById('cityInput').value = ""; // Clear input
+            }
+        });
+    </script>
+
+</body>
+
+</html>
